@@ -1,0 +1,478 @@
+/* 基础样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #F9F4E6;
+}
+
+main {
+    padding-top: 60px;
+}
+
+/* 导航栏样式 */
+.nav-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+}
+
+.nav-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo img {
+    height: 40px;
+}
+
+.logo span {
+    font-size: 1.5rem;
+    color: #8B0000;
+    font-family: "SimSun", serif;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #333;
+    text-decoration: none;
+    font-size: 1.1rem;
+    position: relative;
+    padding: 0.5rem 0;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #8B0000;
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+/* 登录按钮样式 */
+.login-btn {
+    display: inline-block;
+    padding: 0.6rem 1.5rem;
+    color: #8B0000;
+    text-decoration: none;
+    border: 2px solid #8B0000;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+}
+
+.login-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: #8B0000;
+    transition: all 0.4s ease;
+    z-index: -1;
+}
+
+.login-btn:hover {
+    color: #fff;
+}
+
+.login-btn:hover::before {
+    left: 0;
+}
+
+/* 艺术名家头部 */
+.artists-hero {
+    min-height: 50vh;
+    background: url('../images/artists-bg.png') no-repeat center center;
+    background-size: cover;
+    position: relative; 
+    display: flex;
+    align-items: center;
+    justify-content: center; 
+    text-align: center;
+    color: white;
+    padding: 80px 20px;
+}
+
+.artists-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    font-family: "SimSun", serif;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.hero-content p {
+    font-size: 1.5rem;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* 通用标题样式 */
+.section-title {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.section-title h2 {
+    font-size: 2.5rem;
+    color: #8B0000;
+    font-family: "SimSun", serif;
+    margin-bottom: 1rem;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 1rem;
+}
+
+.section-title h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: #8B0000;
+}
+
+.section-title p {
+    color: #666;
+    font-size: 1.2rem;
+}
+
+/* 艺术家卡片样式 */
+.master-artists {
+    padding: 6rem 2rem;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.artists-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+}
+
+.artist-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.artist-card:hover {
+    transform: translateY(-10px)!important;
+}
+
+.artist-image {
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+}
+
+.artist-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.artist-card:hover .artist-image img {
+    transform: scale(1.1);
+}
+
+.artist-info {
+    padding: 2rem;
+    text-align: center;
+}
+
+.artist-info h3 {
+    font-size: 2rem;
+    color: #8B0000;
+    margin-bottom: 0.5rem;
+    font-family: "SimSun", serif;
+}
+
+.artist-title {
+    color: #666;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+.artist-desc {
+    color: #333;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.read-more {
+    padding: 0.8rem 1.5rem;
+    border: 2px solid #8B0000;
+    background: transparent;
+    color: #8B0000;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: "SimSun", serif;
+}
+
+.read-more:hover {
+    background: #8B0000;
+    color: white;
+}
+
+/* 成就展示样式 */
+.achievements {
+    padding: 6rem 2rem;
+}
+
+.achievements-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.achievement-card {
+    text-align: center;
+    padding: 2rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.achievement-card:hover {
+    transform: translateY(-10px)!important;
+}
+
+.achievement-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.5rem;
+}
+
+.achievement-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.achievement-card h3 {
+    color: #8B0000;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    font-family: "SimSun", serif;
+}
+
+/* 作品展示轮播 */
+.masterworks {
+    padding: 6rem 2rem;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.works-slider {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.works-container {
+    display: flex;
+    transition: transform 0.5s ease;
+    position: relative;
+}
+
+.work-item {
+    width: 100%;
+    flex-shrink: 0;
+    position: relative;
+    padding: 0 1rem;
+}
+
+.work-item img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.work-info {
+    position: absolute;
+    bottom: 0;
+    left: 1rem;
+    right: 1rem;
+    padding: 1.5rem;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    color: white;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+.work-info h4 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    font-family: "SimSun", serif;
+}
+
+.slider-nav {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+    padding: 0 2rem;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.prev-btn,
+.next-btn {
+    width: 50px;
+    height: 50px;
+    border: none;
+    background: rgba(139, 0, 0, 0.8);
+    color: white;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1.5rem;
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.prev-btn:hover,
+.next-btn:hover {
+    background: #8B0000;
+    transform: scale(1.1);
+}
+
+/* 页脚样式 */
+.footer {
+    background: #8B0000;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+}
+
+.footer p {
+    margin: 0;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    font-family: "SimSun", serif;
+}
+
+/* 响应式调整 */
+@media (max-width: 992px) {
+    .achievements-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .work-item {
+        flex: 0 0 100%;
+    }
+
+    .work-item {
+        padding: 0 0.5rem;
+    }
+
+    .work-info {
+        left: 0.5rem;
+        right: 0.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .section-title h2 {
+        font-size: 2rem;
+    }
+
+    .achievements-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-content {
+        padding: 1rem;
+    }
+
+    .nav-links {
+        gap: 1rem;
+    }
+
+    .nav-links a {
+        font-size: 1rem;
+    }
+
+    .logo span {
+        font-size: 1.2rem;
+    }
+
+    .login-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+} 
