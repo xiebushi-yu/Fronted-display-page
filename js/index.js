@@ -1,11 +1,9 @@
 document.addEventListener('DOMContentLoaded', function() {
-    // 初始化 AOS 动画库
     AOS.init({
         duration: 1000,
         once: true
     });
 
-    // 导航栏滚动效果
     const nav = document.querySelector('.nav-wrapper');
     let lastScroll = 0;
 
@@ -27,7 +25,6 @@ document.addEventListener('DOMContentLoaded', function() {
         lastScroll = currentScroll;
     });
 
-    // 平滑滚动
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
@@ -40,14 +37,12 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // 视差滚动效果
     window.addEventListener('scroll', () => {
         const scrolled = window.pageYOffset;
         document.querySelector('.hero-section').style.backgroundPositionY = 
             `${scrolled * 0.5}px`;
     });
 
-    // 添加鼠标悬停效果
     const cards = document.querySelectorAll('.feature-card');
     cards.forEach(card => {
         card.addEventListener('mousemove', (e) => {
@@ -61,7 +56,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
-// 添加页面加载动画
 window.addEventListener('load', () => {
     document.body.classList.add('loaded');
 }); 

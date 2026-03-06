@@ -1,11 +1,9 @@
 document.addEventListener('DOMContentLoaded', function() {
-    // 初始化 AOS 动画
     AOS.init({
         duration: 1000,
         once: true
     });
 
-    // 导航栏滚动效果
     const nav = document.querySelector('.nav-wrapper');
     let lastScroll = 0;
 
@@ -27,22 +25,18 @@ document.addEventListener('DOMContentLoaded', function() {
         lastScroll = currentScroll;
     });
 
-    // 视差滚动效果
     window.addEventListener('scroll', () => {
         const scrolled = window.pageYOffset;
         document.querySelector('.products-hero').style.backgroundPositionY = 
             `${scrolled * 0.5}px`;
     });
 
-    // 分类筛选功能
     const categoryBtns = document.querySelectorAll('.category-btn');
     const productCards = document.querySelectorAll('.product-card');
 
     categoryBtns.forEach(btn => {
         btn.addEventListener('click', () => {
-            // 移除所有按钮的active类
             categoryBtns.forEach(b => b.classList.remove('active'));
-            // 添加当前按钮的active类
             btn.classList.add('active');
 
             const category = btn.dataset.category;
@@ -57,7 +51,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // 作品详情弹窗
     const modal = document.getElementById('productModal');
     const viewDetailBtns = document.querySelectorAll('.view-detail');
     const closeModal = document.querySelector('.close-modal');
@@ -74,7 +67,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 year: '2024'
             };
 
-            // 填充模态框内容
             document.querySelector('#modalMainImage').src = productData.image;
             document.querySelector('.product-info h2').textContent = productData.title;
             document.querySelector('.product-desc').textContent = productData.desc;
@@ -82,7 +74,6 @@ document.addEventListener('DOMContentLoaded', function() {
             document.querySelector('.technique').textContent = productData.technique;
             document.querySelector('.year').textContent = productData.year;
 
-            // 显示模态框
             modal.style.display = 'block';
             document.body.style.overflow = 'hidden';
         });
@@ -100,7 +91,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    // 缩略图切换
     const thumbs = document.querySelectorAll('.thumb');
     const mainImage = document.getElementById('modalMainImage');
 

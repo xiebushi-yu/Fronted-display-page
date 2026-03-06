@@ -1,11 +1,9 @@
 document.addEventListener('DOMContentLoaded', function() {
-    // 初始化 AOS 动画
     AOS.init({
         duration: 1000,
         once: true
     });
 
-    // 导航栏滚动效果
     const nav = document.querySelector('.nav-wrapper');
     let lastScroll = 0;
 
@@ -27,26 +25,22 @@ document.addEventListener('DOMContentLoaded', function() {
         lastScroll = currentScroll;
     });
 
-    // 视差滚动效果
     window.addEventListener('scroll', () => {
         const scrolled = window.pageYOffset;
         document.querySelector('.artists-hero').style.backgroundPositionY = 
             `${scrolled * 0.5}px`;
     });
 
-    // 作品轮播
     const worksContainer = document.querySelector('.works-container');
     const prevBtn = document.querySelector('.prev-btn');
     const nextBtn = document.querySelector('.next-btn');
     const workItems = document.querySelectorAll('.work-item');
     let currentIndex = 0;
 
-    // 更新轮播位置
     function updateSlider() {
         worksContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
     }
 
-    // 上一张
     prevBtn.addEventListener('click', () => {
         if (currentIndex > 0) {
             currentIndex--;
@@ -54,7 +48,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    // 下一张
     nextBtn.addEventListener('click', () => {
         if (currentIndex < workItems.length - 1) {
             currentIndex++;
@@ -62,7 +55,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    // 自动轮播
     function startAutoSlide() {
         return setInterval(() => {
             if (currentIndex < workItems.length - 1) {

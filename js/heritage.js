@@ -1,11 +1,9 @@
 document.addEventListener('DOMContentLoaded', function() {
-    // 初始化 AOS 动画
     AOS.init({
         duration: 1000,
         once: true
     });
 
-    // 导航栏滚动效果
     const nav = document.querySelector('.nav-wrapper');
     let lastScroll = 0;
 
@@ -27,7 +25,6 @@ document.addEventListener('DOMContentLoaded', function() {
         lastScroll = currentScroll;
     });
 
-    // 视差滚动效果
     window.addEventListener('scroll', () => {
         const scrolled = window.pageYOffset;
         document.querySelector('.heritage-hero').style.backgroundPositionY = 
